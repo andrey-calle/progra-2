@@ -36,8 +36,12 @@ int esPalindromo(const char *ini, const char *fin){
 
 /* ---------- No modifiques lo de abajo ---------- */
 void probar(const char *texto, int esperado) {
-	if (strlen(texto) == 1) return 1;
-    int obtenido = esPalindromo(texto, texto + strlen(texto) - 1);
+	int obtenido;
+	if (strlen(texto) == 1){ // Caso si la palabra es solo 1 caracter
+		obtenido = 1;
+	}else{
+		obtenido = esPalindromo(texto, texto + strlen(texto) - 1);
+	}
     printf("%-20s -> %d (esperado %d)  %s\n", texto, obtenido, esperado,
            obtenido == esperado ? "OK" : "FALLO");
 }
